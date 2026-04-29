@@ -1,0 +1,11 @@
+type: object
+required:
+  - url
+  - title
+properties:
+  url:
+    type: string
+    example: https://example.com
+  title:
+    type: string
+    example: Example Domain

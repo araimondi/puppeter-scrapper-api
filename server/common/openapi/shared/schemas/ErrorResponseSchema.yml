@@ -1,0 +1,12 @@
+type: object
+required:
+  - errors
+properties:
+  errors:
+    type: array
+    items:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Something went wrong

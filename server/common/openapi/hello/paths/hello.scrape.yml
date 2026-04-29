@@ -1,0 +1,30 @@
+post:
+  tags:
+    - Hello
+  summary: Scrape the title of a webpage
+  operationId: helloScrape
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../hello/schemas/HelloScrapeRequestBodySchema.yml'
+  responses:
+    '200':
+      description: Page title retrieved successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../hello/schemas/HelloScrapeResponseSchema.yml'
+    '400':
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: '../../shared/schemas/ErrorResponseSchema.yml'
+    '500':
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: '../../shared/schemas/ErrorResponseSchema.yml'
