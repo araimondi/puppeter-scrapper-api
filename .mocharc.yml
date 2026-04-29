@@ -1,0 +1,4 @@
+import:
+  - ./test/setup.js
+spec: "test/**/*.test.js"
+exit: true

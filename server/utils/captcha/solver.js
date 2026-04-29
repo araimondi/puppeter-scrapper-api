@@ -3,9 +3,11 @@ import l from '../../common/logger.js';
 
 const TWO_CAPTCHA_API_KEY = process.env.TWO_CAPTCHA_API_KEY;
 const TWO_CAPTCHA_CREATE_TASK_URL =
-  process.env.TWO_CAPTCHA_CREATE_TASK_URL ?? 'https://api.2captcha.com/createTask';
+  process.env.TWO_CAPTCHA_CREATE_TASK_URL ??
+  'https://api.2captcha.com/createTask';
 const TWO_CAPTCHA_GET_TASK_URL =
-  process.env.TWO_CAPTCHA_GET_TASK_URL ?? 'https://api.2captcha.com/getTaskResult';
+  process.env.TWO_CAPTCHA_GET_TASK_URL ??
+  'https://api.2captcha.com/getTaskResult';
 
 async function requestCaptchaSolution(siteKey, pageUrl) {
   const response = await axios.post(

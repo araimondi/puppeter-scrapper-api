@@ -8,7 +8,7 @@
     "start": "node server/index.js",
     "dev": "nodemon server/index.js --config .nodemonrc.json | pino-pretty",
     "dev:debug": "nodemon server/index.js --config .nodemonrc.json --inspect | pino-pretty",
-    "test": "mocha \"test/**/*.test.js\" --exit",
+    "test": "mocha",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "bundle:api": "npx swagger-cli bundle server/common/api.template.yml -o server/common/api.yml --type yaml"

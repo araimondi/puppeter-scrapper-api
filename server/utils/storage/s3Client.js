@@ -9,7 +9,12 @@ const s3 = new S3Client({
   },
 });
 
-export async function uploadToS3(bucketName, key, buffer, contentType = 'application/octet-stream') {
+export async function uploadToS3(
+  bucketName,
+  key,
+  buffer,
+  contentType = 'application/octet-stream'
+) {
   const command = new PutObjectCommand({
     Bucket: bucketName || process.env.AWS_S3_BUCKET,
     Key: key,

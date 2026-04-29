@@ -11,6 +11,7 @@ const app = new Server().router(routes).listen(process.env.PORT);
     l.info('Launching Puppeteer browser...');
     await getBrowser();
     l.info('Puppeteer browser is ready');
+    process.send?.('ready');
   } catch (err) {
     l.error('Failed to launch Puppeteer:', err);
     process.exit(1);

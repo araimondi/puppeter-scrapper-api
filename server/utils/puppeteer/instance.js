@@ -7,6 +7,7 @@ puppeteer.use(StealthPlugin());
 const HEADLESS_MODE = process.env.BROWSER_HEADLESS === 'true' ? 'new' : false;
 
 let browserInstance = null;
+let launchPromise = null;
 
 async function launchBrowser() {
   l.info(`Launching browser (headless: ${HEADLESS_MODE})...`);
@@ -25,6 +26,7 @@ async function launchBrowser() {
   browser.on('disconnected', () => {
     l.warn('Browser disconnected — will relaunch on next request');
     browserInstance = null;
+    launchPromise = null;
   });
 
   l.info('Browser launched.');
@@ -32,15 +34,21 @@ async function launchBrowser() {
 }
 
 export async function getBrowser() {
-  if (!browserInstance) {
-    browserInstance = await launchBrowser();
+  if (browserInstance) return browserInstance;
+  if (!launchPromise) {
+    launchPromise = launchBrowser().then((browser) => {
+      browserInstance = browser;
+      launchPromise = null;
+      return browser;
+    });
   }
-  return browserInstance;
+  return launchPromise;
 }
 
 export async function closeBrowser() {
   if (browserInstance) {
     await browserInstance.close();
     browserInstance = null;
+    launchPromise = null;
   }
 }
